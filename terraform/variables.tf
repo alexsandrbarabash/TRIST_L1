@@ -47,3 +47,14 @@ variable "ssh_public_key_path" {
   type        = string
   default     = "~/.ssh/cloudflow-lab.pub"
 }
+
+variable "ssh_public_key" {
+  description = "Public SSH key content used in CI; local runs fall back to ssh_public_key_path."
+  type        = string
+  default     = ""
+
+  validation {
+    condition     = var.ssh_public_key == "" || startswith(trimspace(var.ssh_public_key), "ssh-")
+    error_message = "ssh_public_key must be empty or contain an OpenSSH public key."
+  }
+}

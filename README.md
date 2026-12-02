@@ -64,3 +64,7 @@ terraform plan
 
 Перед `terraform apply` потрібно перевірити, що профіль `trist-lab` належить
 саме лабораторному AWS-акаунту. Докладні інструкції є в `terraform/README.md`.
+
+Інфраструктурний GitHub Actions workflow запускається лише вручну через
+`workflow_dispatch`. Він підтримує операції `plan`, `apply` та захищений
+підтвердженням `destroy`, а Terraform state зберігається у приватному S3 bucket.

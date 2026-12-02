@@ -1,6 +1,14 @@
 terraform {
   required_version = ">= 1.10.0"
 
+  backend "s3" {
+    bucket       = "trist-lab-terraform-state"
+    key          = "cloudflow/terraform.tfstate"
+    region       = "eu-central-1"
+    encrypt      = true
+    use_lockfile = true
+  }
+
   required_providers {
     aws = {
       source  = "hashicorp/aws"
@@ -10,7 +18,9 @@ terraform {
 }
 
 provider "aws" {
-  profile = var.aws_profile
+  # Local runs use the trist-lab profile. GitHub Actions passes an empty value
+  # and authenticates with environment credentials from repository secrets.
+  profile = var.aws_profile == "" ? null : var.aws_profile
   region  = var.aws_region
 
   default_tags {
@@ -47,7 +57,7 @@ data "aws_ami" "ubuntu" {
 
 resource "aws_key_pair" "cloudflow" {
   key_name   = "${var.project_name}-key"
-  public_key = file(pathexpand(var.ssh_public_key_path))
+  public_key = var.ssh_public_key != "" ? trimspace(var.ssh_public_key) : file(pathexpand(var.ssh_public_key_path))
 }
 
 resource "aws_security_group" "cloudflow" {
