@@ -1,0 +1,8 @@
+# Copy this file to terraform.tfvars and replace both placeholder values.
+dockerhub_username = "your-dockerhub-username"
+ssh_cidr           = "203.0.113.10/32"
+
+# These values already match the laboratory setup and can be omitted.
+# aws_profile  = "trist-lab"
+# aws_region   = "eu-central-1"
+# instance_type = "t3.micro"

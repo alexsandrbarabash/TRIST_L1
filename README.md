@@ -44,3 +44,23 @@ docker compose up -d
 Compose запустить вебзастосунок на порту `80` і Watchtower. Кожні 30 секунд
 Watchtower перевірятиме новий тег `latest`, оновлюватиме контейнер застосунку
 та видалятиме старий образ.
+
+## Infrastructure as Code
+
+Каталог `terraform/` містить конфігурацію лабораторної роботи №2. Terraform
+створює EC2, Security Group, реєструє публічний SSH-ключ і через `user_data`
+встановлює Docker та запускає CloudFlow разом із Watchtower.
+
+Підготовка локальних змінних і перевірка конфігурації:
+
+```bash
+cd terraform
+cp terraform.tfvars.example terraform.tfvars
+terraform init
+terraform fmt -check
+terraform validate
+terraform plan
+```
+
+Перед `terraform apply` потрібно перевірити, що профіль `trist-lab` належить
+саме лабораторному AWS-акаунту. Докладні інструкції є в `terraform/README.md`.
